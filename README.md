@@ -284,7 +284,8 @@ The Municipal Property GIS Automation toolbox successfully completed end-to-end 
 - [Synthetic Data Documentation](documentation/SYNTHETIC_DATA.md)
 - [Validation Report](documentation/VALIDATION_REPORT.md)
 - [Synthetic Data Generator](scripts/generate_synthetic_properties.py)
-
+- [Data Sources and Attribution](documentation/DATA_SOURCES.md)
+  
 ### Data Governance and Release Status
 
 All synthetic property polygons and identifiers are fictional and intended for testing and demonstration purposes.
