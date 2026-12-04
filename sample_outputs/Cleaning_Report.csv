@@ -1,0 +1,4 @@
+﻿Municipality,Original_Count,Unapproved_Count,Unregistered_Count,Excluded_Count,Cleaned_Count,Unique_RDS_Count,Duplicate_RDS_Count,Missing_RDS_Count,Duplicate_RDS_Groups,Status,Output,Message
+City of Johannesburg,35,2,2,4,31,25,3,3,3,SUCCESS,sample_outputs/City_of_Johannesburg_Properties_Clean.shp,
+City of Tshwane,20,1,1,2,18,15,3,0,3,SUCCESS,sample_outputs/City_of_Tshwane_Properties_Clean.shp,
+Ekurhuleni,40,2,2,4,36,30,4,2,4,SUCCESS,sample_outputs/Ekurhuleni_Properties_Clean.shp,
