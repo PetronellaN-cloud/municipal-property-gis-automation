@@ -44,29 +44,52 @@ def generate(boundary_path, output):
                 return polygon
         raise RuntimeError('Unable to generate property polygon')
 
+
     records = []
     counter = 1
+
     for name, counts in CONFIG.items():
         unique, duplicates, unapproved, unregistered, missing = counts
         valid_ids = []
+
         def add(rds, kind):
-            records.append((create_polygon(boundaries[name]), rds, name, kind, rds, 'Synthetic Property'))
+            land_descr = {
+                'UNAPPROVED': 'Unapproved Property',
+                'UNREGISTERED': 'Unregistered Property'
+            }.get(kind, 'Synthetic Property')
+
+            records.append((
+                create_polygon(boundaries[name]),
+                rds,
+                name,
+                kind,
+                rds,
+                land_descr
+            ))
+
         for i in range(unique):
             rds = f'SYN{counter:06d}'
             counter += 1
             valid_ids.append(rds)
             add(rds, 'VALID')
+
         for i in range(duplicates):
             add(valid_ids[i], 'DUPLICATE')
+
         for i in range(unapproved):
             add(f'unapprov_SYN{counter:06d}', 'UNAPPROVED')
             counter += 1
+
         for i in range(unregistered):
             add(f'unreg_SYN{counter:06d}', 'UNREGISTERED')
             counter += 1
+
         for i in range(missing):
             add('', 'MISSING')
-    assert len(records) == 100
+
+    print('Records generated:', len(records))
+    assert len(records) == 100, f'Expected 100 records, got {len(records)}'
+
     output.parent.mkdir(parents=True, exist_ok=True)
     with arcpy.EnvManager(overwriteOutput=False):
         arcpy.management.CreateFeatureclass(str(output.parent), output.name, 'POLYGON', spatial_reference=sr)
