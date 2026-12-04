@@ -240,6 +240,58 @@ Midvaal was included in the four-municipality batch clipping test but was not se
 Unique RDS totals represent the sum of municipality-level distinct identifiers, not a globally distinct identifier count.
 
 ---
+## Final Technical Validation — V4.0
+
+**Validation date:** 4 December 2026  
+**Technical status:** Validated  
+**Release status:** Pending publication approval
+
+The Municipal Property GIS Automation toolbox successfully completed end-to-end regression testing using independently generated synthetic property data.
+
+### Validation Results
+
+| Performance indicator | Result |
+|---|---:|
+| Synthetic properties generated | 100 |
+| Municipalities represented | 4 |
+| Municipalities included in final cleaning test | 3 |
+| Original records processed | 95 |
+| Excluded records | 10 |
+| Retained records | 85 |
+| Unique RDS (sum per municipality) | 70 |
+| Extra duplicate records identified | 10 |
+| Missing identifiers identified | 5 |
+| Retention rate | 89.47% |
+| Final processing time | 25.01 seconds |
+| Numerical benchmarks matched | 7/7 |
+| Quality assurance checks passed | 6/6 |
+| QA pass rate | 100% |
+
+### Technical Capabilities
+
+- Automated spatial extraction and clipping.
+- Multi-municipality batch processing.
+- Rule-based property data cleaning.
+- Duplicate and missing identifier detection.
+- Automated Excel reporting and management dashboards.
+- Data quality reconciliation.
+- Standalone synthetic spatial data generation.
+- End-to-end regression and reproducibility testing.
+
+### Technical Documentation
+
+- [Data Dictionary](documentation/DATA_DICTIONARY.md)
+- [Synthetic Data Documentation](documentation/SYNTHETIC_DATA.md)
+- [Validation Report](documentation/VALIDATION_REPORT.md)
+- [Synthetic Data Generator](scripts/generate_synthetic_properties.py)
+
+### Data Governance and Release Status
+
+All synthetic property polygons and identifiers are fictional and intended for testing and demonstration purposes.
+
+Municipal boundary data redistribution and public release of the portfolio toolbox remain subject to the relevant licensing and source code publication permissions.
+
+The tested workflow has successfully completed technical validation.
 
 ## 🛡️ Quality Assurance and Validation
 
