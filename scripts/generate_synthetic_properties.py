@@ -23,7 +23,7 @@ def generate(boundary_path, output):
     if sr.factoryCode != 3857:
         raise ValueError('Use the original EPSG:3857 municipal boundary dataset.')
     boundaries = {}
-    with arcpy.da.SearchCursor(str(boundary_path), ['MUNICINAME', 'SHAPE@']) as cursor:
+    with arcpy.da.SearchCursor(str(boundary_path), ['MUNICNAME', 'SHAPE@']) as cursor:
         for name, geom in cursor:
             if name in CONFIG:
                 boundaries[name] = boundaries[name].union(geom) if name in boundaries else geom
@@ -70,7 +70,7 @@ def generate(boundary_path, output):
     output.parent.mkdir(parents=True, exist_ok=True)
     with arcpy.EnvManager(overwriteOutput=False):
         arcpy.management.CreateFeatureclass(str(output.parent), output.name, 'POLYGON', spatial_reference=sr)
-        fields = [('RDSNUMBER',50), ('MUNICINAME',80), ('TEST_TYPE',30), ('RDS_NUMBER',50), ('LAND_DESCR',80)]
+        fields = [('RDSNUMBER',50), ('MUNICNAME',80), ('TEST_TYPE',30), ('RDS_NUMBER',50), ('LAND_DESCR',80)]
         for name, length in fields:
             arcpy.management.AddField(str(output), name, 'TEXT', field_length=length)
         with arcpy.da.InsertCursor(str(output), ['SHAPE@'] + [f[0] for f in fields]) as cursor:
