@@ -34,3 +34,51 @@ The initial cleaning run failed because LAND_DESCR and RDS_NUMBER were absent fr
 ## Limitations
 
 Results are based on observed screenshots of a small synthetic test, not an independent rerun or production acceptance test. Timings exclude manual setup and review. Manual baseline and net hours saved have not yet been measured. Boundary-crossing, larger-volume and other untested scenarios require further validation. Publication permissions and hidden metadata remain to be checked.
+
+## Final End-to-End Reproducibility Validation
+
+**Validation date:** 4 December 2026  
+**Toolbox version:** V4.0 Portfolio Edition  
+**Test environment:** ArcGIS Pro and ArcPy  
+**Validation status:** PASSED
+
+### Synthetic Data Generator Improvements
+
+- Standardised the municipality field to `MUNICNAME`.
+- Corrected `LAND_DESCR` values for unapproved and unregistered properties.
+- Resolved a record-generation assertion error.
+- Verified standalone Python execution.
+- Successfully generated 100 synthetic property polygons without manual attribute corrections.
+
+### Final Regression Test Results
+
+| Metric | Expected | Actual | Status |
+|---|---:|---:|---|
+| Original records | 95 | 95 | PASS |
+| Excluded records | 10 | 10 | PASS |
+| Retained records | 85 | 85 | PASS |
+| Unique RDS (sum per municipality) | 70 | 70 | PASS |
+| Extra duplicate records | 10 | 10 | PASS |
+| Missing identifiers | 5 | 5 | PASS |
+| Retention rate | 89.47% | 89.47% | PASS |
+
+### Quality Assurance Results
+
+- Successful municipalities: 3
+- Failed municipalities: 0
+- Extraction reconciliation: 3/3 PASS
+- RDS reconciliation: 3/3 PASS
+- Overall QA pass rate: 100%
+- Final processing time: 25.01 seconds
+
+### Lessons Learned
+
+The validation process identified attribute schema inconsistencies, incorrect synthetic land descriptions, a record-generation error and an incorrect input dataset selection.
+
+These issues were resolved through systematic debugging, attribute verification and regression testing without modifying the V4 toolbox.
+
+### Conclusion
+
+The tested property extraction, cleaning and reporting workflow successfully reproduced all expected numerical benchmarks using independently generated synthetic property data.
+
+Technical validation is complete for the tested workflow. Public release remains subject to source code publication permission and municipal boundary data licensing.
